@@ -4,15 +4,22 @@
 
 ## 下载打包版本
 
-在 GitHub 仓库的 [Actions](https://github.com/Shad0L/ncm2flac/actions) 页面，选择最近一次成功的 `Build desktop apps` 运行，在 Artifacts 区域下载对应版本。
+在 GitHub 仓库的 [Releases](https://github.com/Shad0L/ncm2flac/releases) 页面，选择所需版本，在 Assets 区域下载对应文件。日常开发版本也可以从 [Actions](https://github.com/Shad0L/ncm2flac/actions) 最近一次成功运行的 Artifacts 区域下载，后者会额外包一层 ZIP。
 
 | 系统 | 下载文件 | 解压后运行 |
 | --- | --- | --- |
-| Windows x64 | `NCMConverter-windows-x64` | `NCMConverter.exe` |
-| macOS Apple 芯片 | `NCMConverter-macos-arm64` | 解压内部 ZIP 后双击 `.app` |
-| macOS Intel 芯片 | `NCMConverter-macos-x64` | 解压内部 ZIP 后双击 `.app` |
+| Windows x64 | `NCMConverter-windows-x64.exe` | 双击 EXE |
+| macOS Apple 芯片 | `NCMConverter-macos-arm64.zip` | 解压后双击 `.app` |
+| macOS Intel 芯片 | `NCMConverter-macos-x64.zip` | 解压后双击 `.app` |
 
 推送到 `main`、创建 `v*` 标签、向 `main` 提交拉取请求或手动运行工作流时，都会自动打包。应用内含 Python、Tkinter 和 FFmpeg。macOS 应用未进行 Apple 公证，首次打开时可能需要在「系统设置 → 隐私与安全性」中允许打开。
+
+推送新的版本标签后，GitHub Actions 会在全部三个打包任务成功时自动创建 Release，附带安装包并生成发布说明。例如，发布 `v1.1.1` 时，在对应版本的提交上运行：
+
+```sh
+git tag v1.1.1
+git push origin v1.1.1
+```
 
 ## 从源码打包
 

@@ -31,6 +31,6 @@ else:
                    console=False, upx=False)
     files = COLLECT(launcher, analysis.binaries, analysis.datas, upx=False, name="NCMConverter")
     app = BUNDLE(files, name="NCM 音频转换器.app", bundle_identifier="local.ncm.converter",
-                 version="1.1.0", info_plist={"CFBundleDisplayName": "NCM 音频转换器",
-                                             "CFBundleVersion": "1.1.0",
+                 version="1.1.1", info_plist={"CFBundleDisplayName": "NCM 音频转换器",
+                                             "CFBundleVersion": "1.1.1",
                                              "LSApplicationCategoryType": "public.app-category.music"})

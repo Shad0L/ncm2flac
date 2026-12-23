@@ -1,0 +1,68 @@
+name: Build desktop apps
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build ${{ matrix.platform }} (${{ matrix.architecture }})
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: windows-2025
+            platform: windows
+            architecture: x64
+          - runner: macos-15
+            platform: macos
+            architecture: arm64
+          - runner: macos-15-intel
+            platform: macos
+            architecture: x64
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          architecture: ${{ matrix.architecture }}
+          cache: pip
+
+      - name: Install build dependencies
+        run: python -m pip install -r requirements.txt "pyinstaller>=6.17,<7"
+
+      - name: Check dependencies
+        run: python -c "import tkinter, converter, subprocess, imageio_ffmpeg; tkinter.Tcl(); subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), '-version'], check=True)"
+
+      - name: Build application
+        run: python -m PyInstaller --noconfirm --workpath build/pyinstaller --distpath dist NCMConverter.spec
+
+      - name: Upload Windows executable
+        if: runner.os == 'Windows'
+        uses: actions/upload-artifact@v4
+        with:
+          name: NCMConverter-windows-x64
+          path: dist/NCMConverter.exe
+          if-no-files-found: error
+
+      - name: Archive macOS application
+        if: runner.os == 'macOS'
+        run: ditto -c -k --sequesterRsrc --keepParent "dist/NCM 音频转换器.app" "dist/NCMConverter-macos-${{ matrix.architecture }}.zip"
+
+      - name: Upload macOS application
+        if: runner.os == 'macOS'
+        uses: actions/upload-artifact@v4
+        with:
+          name: NCMConverter-macos-${{ matrix.architecture }}
+          path: dist/NCMConverter-macos-${{ matrix.architecture }}.zip
+          if-no-files-found: error

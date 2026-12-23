@@ -2,15 +2,32 @@
 
 用 Python 和 Tkinter 制作的桌面应用，可以批量将本地网易云音乐 `.ncm` 文件导出为 FLAC 或 MP3。音频转换在本机完成。
 
-## macOS 应用
+## 下载打包版本
 
-在 Apple 芯片的 Mac 上，可以从 Finder 双击打包好的 `NCM 音频转换器.app`。应用内含 Python、Tkinter 和 FFmpeg。
+在 GitHub 仓库的 [Actions](https://github.com/Shad0L/ncm2flac/actions) 页面，选择最近一次成功的 `Build desktop apps` 运行，在 Artifacts 区域下载对应版本。
 
-从源码打包时，先按下方步骤安装依赖，再于 macOS 上运行以下命令。生成的 `.app` 位于 `build/staged`。
+| 系统 | 下载文件 | 解压后运行 |
+| --- | --- | --- |
+| Windows x64 | `NCMConverter-windows-x64` | `NCMConverter.exe` |
+| macOS Apple 芯片 | `NCMConverter-macos-arm64` | 解压内部 ZIP 后双击 `.app` |
+| macOS Intel 芯片 | `NCMConverter-macos-x64` | 解压内部 ZIP 后双击 `.app` |
+
+推送到 `main`、创建 `v*` 标签、向 `main` 提交拉取请求或手动运行工作流时，都会自动打包。应用内含 Python、Tkinter 和 FFmpeg。macOS 应用未进行 Apple 公证，首次打开时可能需要在「系统设置 → 隐私与安全性」中允许打开。
+
+## 从源码打包
+
+先按下方步骤安装依赖，再使用对应系统的命令。macOS 生成的 `.app` 位于 `build/staged`。
 
 ```sh
 .venv/bin/python -m pip install 'pyinstaller>=6.17,<7'
 .venv/bin/python -m PyInstaller --noconfirm --workpath build/pyinstaller --distpath build/staged NCMConverter.spec
+```
+
+Windows（PowerShell）生成单文件 `build/staged/NCMConverter.exe`。
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install 'pyinstaller>=6.17,<7'
+.\.venv\Scripts\python.exe -m PyInstaller --noconfirm --workpath build/pyinstaller --distpath build/staged NCMConverter.spec
 ```
 
 ## 从源码启动

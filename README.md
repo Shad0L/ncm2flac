@@ -12,14 +12,9 @@
 | macOS Apple 芯片 | `NCMConverter-macos-arm64.zip` | 解压后双击 `.app` |
 | macOS Intel 芯片 | `NCMConverter-macos-x64.zip` | 解压后双击 `.app` |
 
-推送到 `main`、创建 `v*` 标签、向 `main` 提交拉取请求或手动运行工作流时，都会自动打包。应用内含 Python、Tkinter 和 FFmpeg。macOS 应用未进行 Apple 公证，首次打开时可能需要在「系统设置 → 隐私与安全性」中允许打开。
+应用内含 Python、Tkinter 和 FFmpeg。macOS 应用未进行 Apple 公证，首次打开时可能需要在「系统设置 → 隐私与安全性」中允许打开。
 
-推送新的版本标签后，GitHub Actions 会在全部三个打包任务成功时自动创建 Release，附带安装包并生成发布说明。例如，发布 `v1.1.1` 时，在对应版本的提交上运行：
-
-```sh
-git tag v1.1.1
-git push origin v1.1.1
-```
+版本更新详见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 从源码打包
 
